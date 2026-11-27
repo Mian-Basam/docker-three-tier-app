@@ -1,40 +1,45 @@
-# TaskBoard: Dockerized Three-Tier Application
+<div align="center">
 
-[![CI](https://github.com/Mian-Basam/docker-three-tier-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Mian-Basam/docker-three-tier-app/actions)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-1.27-009639?logo=nginx&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
-![Level](https://img.shields.io/badge/level-basic%20→%20intermediate-blue)
+# TaskBoard
 
-> A task board web application packaged as a **production-style
-> multi-container system**: **Nginx** web tier, **Flask/Gunicorn** API
-> tier and **PostgreSQL** data tier, orchestrated with **Docker Compose**.
->
-> **Portfolio level 2 of 5**: containerization fundamentals.
+### Production-style three-tier app: Nginx, Flask/Gunicorn and PostgreSQL on Docker Compose
 
----
+[![CI](https://img.shields.io/github/actions/workflow/status/Mian-Basam/docker-three-tier-app/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/Mian-Basam/docker-three-tier-app/actions)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-1.27-009639?style=for-the-badge&logo=nginx&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Level](https://img.shields.io/badge/Level-Basic_%E2%86%92_Intermediate-3B82F6?style=for-the-badge)
 
-## Table of contents
+<p>A task board web application packaged as a <b>production-style multi-container system</b>: <b>Nginx</b> web tier, <b>Flask/Gunicorn</b> API tier and <b>PostgreSQL</b> data tier, orchestrated with <b>Docker Compose</b>.  <b>Portfolio level 2 of 5</b>: containerization fundamentals.</p>
 
-1. [Introduction](#1-introduction)
-2. [Purpose of the project](#2-purpose-of-the-project)
-3. [Architecture](#3-architecture)
-4. [Features](#4-features)
-5. [Tools and technologies](#5-tools-and-technologies)
-6. [File structure](#6-file-structure)
-7. [How to run: `run.sh`](#7-how-to-run-runsh)
-8. [Quick start](#8-quick-start)
-9. [Day-to-day operations](#9-day-to-day-operations)
-10. [API reference](#10-api-reference)
-11. [Testing and CI](#11-testing-and-ci)
-12. [Security choices](#12-security-choices)
-13. [Skills demonstrated](#13-skills-demonstrated)
-14. [Roadmap](#14-roadmap)
-15. [Further documentation](#15-further-documentation)
+[**Features**](#features) &nbsp;•&nbsp; [**Quick Start**](#how-to-run-runsh) &nbsp;•&nbsp; [**Architecture**](#architecture) &nbsp;•&nbsp; [**Tech Stack**](#tools-and-technologies) &nbsp;•&nbsp; [**Structure**](#file-structure) &nbsp;•&nbsp; [**API**](#api-reference)
+
+</div>
 
 ---
 
-## 1. Introduction
+<details>
+<summary><b>Table of contents</b></summary>
+
+- [Introduction](#introduction)
+- [Purpose of the project](#purpose-of-the-project)
+- [Architecture](#architecture)
+- [Features](#features)
+- [Tools and technologies](#tools-and-technologies)
+- [File structure](#file-structure)
+- [How to run: run.sh](#how-to-run-runsh)
+- [Quick start](#quick-start)
+- [Day-to-day operations](#day-to-day-operations)
+- [API reference](#api-reference)
+- [Testing and CI](#testing-and-ci)
+- [Security choices](#security-choices)
+- [Skills demonstrated](#skills-demonstrated)
+- [Roadmap](#roadmap)
+- [Further documentation](#further-documentation)
+
+</details>
+
+## Introduction
 
 **TaskBoard** is a simple to-do board: you add tasks and move them between
 **todo**, **doing** and **done**. The application itself is deliberately
@@ -53,7 +58,7 @@ One command (`./run.sh start`) builds the images, creates a random
 database password, starts the three containers in the right order and
 waits until all of them are healthy.
 
-## 2. Purpose of the project
+## Purpose of the project
 
 **Problem it solves.** Running an app on a server by hand ("install
 Python, install Postgres, copy files, hope it works") is slow, fragile and
@@ -81,7 +86,7 @@ production-style containerized service.
 moves the workload into containers. Project 5 reuses the same image
 design and deploys it to servers and Kubernetes.
 
-## 3. Architecture
+## Architecture
 
 ```
                     ┌──────────────────────── frontend network ─────────────────────────┐
@@ -107,7 +112,7 @@ design and deploys it to servers and Kubernetes.
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## 4. Features
+## Features
 
 | Area | What is implemented |
 |---|---|
@@ -120,7 +125,7 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | Tooling | Optional Adminer UI via Compose **profile**; `run.sh` and `Makefile` for every task |
 | Quality | 5 pytest unit tests, end-to-end test script, ruff, hadolint, shellcheck, GitHub Actions |
 
-## 5. Tools and technologies
+## Tools and technologies
 
 ### Required to run
 
@@ -154,7 +159,10 @@ About **1 GB** free RAM. Ports **8080** (app) and **8081** (Adminer, optional) m
 | Scripting | Bash |
 | Quality / CI | pytest, ruff, hadolint, ShellCheck, GitHub Actions |
 
-## 6. File structure
+## File structure
+
+<details>
+<summary><b>Show the full file structure</b></summary>
 
 ```
 02-docker-three-tier-app/
@@ -208,7 +216,9 @@ About **1 GB** free RAM. Ports **8080** (app) and **8081** (Adminer, optional) m
 └── .github/workflows/ci.yml      # lint, unit tests, stack up, e2e, scale and backup/restore checks
 ```
 
-## 7. How to run: `run.sh`
+</details>
+
+## How to run: `run.sh`
 
 `run.sh` is the single entry point for this project. It creates the
 `.env` file and DB secret on first start, checks that Docker is running,
@@ -238,7 +248,7 @@ and does not need `make`.
 
 From the portfolio root you can also run `./run.sh 02 <command>`.
 
-## 8. Quick start
+## Quick start
 
 ```bash
 git clone https://github.com/Mian-Basam/docker-three-tier-app.git
@@ -265,7 +275,7 @@ PASS  deleted task 1
 all e2e checks passed
 ```
 
-## 9. Day-to-day operations
+## Day-to-day operations
 
 | Task | Command |
 |---|---|
@@ -282,7 +292,7 @@ all e2e checks passed
 Procedures and troubleshooting: [docs/OPERATIONS.md](docs/OPERATIONS.md),
 [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
-## 10. API reference
+## API reference
 
 | Method | Path | Body | Response |
 |---|---|---|---|
@@ -296,7 +306,7 @@ Procedures and troubleshooting: [docs/OPERATIONS.md](docs/OPERATIONS.md),
 Statuses are `todo`, `doing` and `done`. Invalid input returns `400`;
 unknown IDs return `404`.
 
-## 11. Testing and CI
+## Testing and CI
 
 | Layer | Tool | What it proves |
 |---|---|---|
@@ -309,7 +319,7 @@ The end-to-end path was also verified outside Docker against PostgreSQL 16
 and Nginx: stopping the database makes `/api/health` return **503**, and
 the API recovers automatically when the database comes back.
 
-## 12. Security choices
+## Security choices
 
 * Containers run as **non-root**.
 * The DB password is a **Docker secret file** generated randomly by
@@ -320,21 +330,21 @@ the API recovers automatically when the database comes back.
   `Referrer-Policy` headers and sets strict proxy timeouts for `/api`.
 * Images are pinned to specific versions, not `latest`.
 
-## 13. Skills demonstrated
+## Skills demonstrated
 
 Docker image design · Compose orchestration · container networking and DNS ·
 volumes and data persistence · secrets management · healthchecks and
 startup ordering · reverse proxy and load balancing · backup/restore ·
 CI with automated end-to-end tests · operational documentation.
 
-## 14. Roadmap
+## Roadmap
 
 - [ ] TLS termination with a self-signed cert / Let's Encrypt
 - [ ] Prometheus metrics endpoint (see Project 4)
 - [ ] Database migrations with Alembic
 - [ ] Deploy the same images to Kubernetes (see Project 5)
 
-## 15. Further documentation
+## Further documentation
 
 | Document | Contents |
 |---|---|
@@ -346,3 +356,15 @@ CI with automated end-to-end tests · operational documentation.
 ---
 
 **Author:** Basil Ahtisham · [LinkedIn](https://linkedin.com/in/mianbasil) · [GitHub](https://github.com/Mian-Basam)
+
+---
+
+<div align="center">
+
+**Built by [Mian Basam Ahmad](https://github.com/Mian-Basam)** · Software Engineer & Tech Lead
+
+[![Blog](https://img.shields.io/badge/Blog-mian--basam.github.io-222222?style=flat-square&logo=githubpages&logoColor=white)](https://mian-basam.github.io) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mian-basam-ahmad-68b997147/) [![GitHub](https://img.shields.io/badge/GitHub-Mian--Basam-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Mian-Basam)
+
+<sub>If this project helped you, consider giving it a ⭐</sub>
+
+</div>
